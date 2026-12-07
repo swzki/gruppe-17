@@ -173,3 +173,73 @@ Faustformel: **Gewichte in GB ≈ Parameter in Mrd. × Bit pro Gewicht / 8**
 **Audio + Song-Prompts:** ACE-Step-Render `ace_step1.5_xl_base_00001.mp3` nach `audio/` verschoben. Song-Prompts für den Hauptsong abgelegt: `prompts/ace_song_echo_im_rost_v001.json` (240 s, 9 Sektionen sync zur Shotlist) und `v002.json` (180 s / 3:00 auf Wunsch, auf 7 Sektionen gestrafft: Build + Refrain 2 + Finaler Refrain als ein Climax); beide wortlose ethereale Vocals (Ah/Ooh) laut Exposé, bpm 70, Dm, 4/4.
 
 **Repo-Aufräumen:** 16 getrackte macOS-AppleDouble-Dateien (`._*`) aus dem Index entfernt (Muster stand in `.gitignore`, Dateien liegen weiter auf der Platte); Skill `.opencode/skills/acestep-prompt/` mitversioniert wie `filmplakat-krea2`.
+
+## 07.12.2026 – Character Sheet vollständig neu gerendert (v2-Rolls)
+
+**Anlass:** das finale Character Sheet (`renders/final/charactersheet_prima_final.png`, v5final-Roll 02) hat die untere Detailreihe angeschnitten. Wunsch der Gruppe: identische Figur 1:1 wie im finalen Sheet, aber vollständig im Bild.
+
+**Rekonstruktion:** der Caption-Prompt der v5final-Serie ist nicht mehr in der ComfyUI-History erhalten; die Merkmal-Anker wurden deshalb 1:1 aus dem finalen Bild abgeleitet (creme Schale + Rostkratzer, olivgrüne Unterseite, geschraubtes Frontpanel, Kupferringe an den Schultern, Balg-Hals und -Arme, bernsteinfarbenes Auge + dunkler Seitensensor, rote Antenne mit Kugelkopf, zwei Reifen mit grauer Nabe, olivgrüner Canvas-Rucksack mit braunen Lederriemen/Schnallen, kühler grauer Studio-Hintergrund). Layout wie im finalen Sheet: obere Reihe FRONT/SIDE/BACK (Ganzkörper, gleiche Scale), untere Reihe Detail-Close-ups HEAD/PACK/ARM — plus explizite Anweisung in der Caption, dass beide Reihen, alle Close-ups und alle Labels komplett im Bild liegen und nichts von einem Bildrand berührt oder angeschnitten wird.
+
+**Renderstraße:** wie zuletzt documented per HTTP-POST auf das lokale ComfyUI 0.45.0 (macOS/MPS, kein `comfyui-skill`-CLI und kein RTX-VSR-Node auf dem Mac): neues Workflow-JSON `comfy_workflows/image_krea2_turbo_charsheet_v2.json` (Krea 2 Turbo fp8, dichte Caption direkt in `CLIPTextEncode`, euler/simple, 8 Steps, cfg 1, 3:2 @ 1,5 MP, `batch_size=2`, Seed **8471864615594348**). Submit-Skript: `scripts/render_charsheet_v2.sh`.
+
+**Ergebnis (15:00):** `renders/charsheet/charactersheet_prima_vollstaendig_0000[1-2]_.png` — beide Rolls vollständig (6 Panels + Labels FRONT/SIDE/BACK/HEAD/PACK/ARM jeweils einmal, unterer Rand frei), Figurentreue hoch (olivgrüner Rucksack, Kupferringe, geschraubtes Frontpanel, Balg-Glieder, graue Radnaben). **QA-Entscheidung:** Roll 02 genommen (kühler Grauton wie im finalen Sheet, Radnaben in SIDE/BACK sichtbar, PACK-Panel in 3/4 wie im finalen Sheet) → `renders/final/charactersheet_prima_final_vollstaendig.png`. Roll 01 bleibt als Doku in `charsheet/` (wärmer Beige-Hintergrund, knubbligere Reifen). Altes angeschnittenes Sheet unverändert in `final/` erhalten.
+
+**Offener Punkt:** in den SIDE-Profils der neuen Rolls leuchtet das bernsteinfarbene Auge nicht im Profil (im finalen Sheet schon); Fix-Roll mit gezielter Caption-Zeile zum Profil-Auge möglich, falls die Gruppe das beansprucht.
+
+## 07.12.2026 – Plakat v6: Roboter schlank nach Character Sheet
+
+**Anlass:** der Roboter auf dem finalen Plakat (`renders/final/plakat_prima_final.png`) wirkt dicker/runder als im Character Sheet. Auftrag: Plakat neu, aber **nur der Roboter** nach dem Sheet — Szene, Komposition und Typografie 1:1 wie im finalen Plakat.
+
+**Caption:** Szene + alle Textzeilen vom finalen Plakat rekonstruiert (Nebel-Straßenfluchtpunkt, Ruinen-Geister an den Rändern, Titel/Subtitle im oberen Nebelband, Credit-Block auf dem Asphaltband, `KI-generiert` unten mittig); Roboter-Anker vom v2-Character Sheet mit expliziter Proportions-Zeile: „a slim upright egg-shaped body, narrow in width and clearly taller than wide". Skill `filmplakat-krea2`: Stil-Anker, Typografie-Closer, Palette und `KI-generiert`-Lesbarkeits-Satz wörtlich, 6 Textzeilen (keine Tagline), keine Muted-Wörter. Caption abgelegt: `scripts/plakat_v6_caption.txt`.
+
+**Renderstraße:** Workflow `comfy_workflows/image_krea2_turbo_plakat_v6.json` (Krea 2 Turbo fp8, 2:3 @ 1,1 MP, multiple 16, batch 1, euler/simple, 8 Steps, cfg 1), 3 Seeds: 01=4162013075378062, 02=3309595893676561, 03=1864126068922724; Skript `scripts/render_plakat_v6.sh`.
+
+**Zwischenfall (MPS):** die Rolls nach der Character-Sheet-Serie scheiterten wiederholt am `kIOGPUCommandBufferCallbackErrorSubmissionsIgnored` im KSampler (akkumulierter GPU-gewireter Speicher ~75 GB; kleine Tests liefen). Nach Rücksprache ComfyUI neu gestartet — korrekt ist dabei `~/kilab/ComfyUI/venv/bin/python` (der Framework-Python hat kein `yaml`); nach dem Neustart alle Rolls sauber. Zuvor ein Skript-Bug (`$i_` in zsh = Variable `i_`), gefixt auf `${i}`.
+
+**QA:** alle drei Rolls textlich fehlerfrei (ECHO IM ROST · EIN KURZFILM · GRUPPE 17 PRÄSENTIERT · EIN FILM VON DANIEL SAWAZKI UND FABIAN WEISMÜLLER mit einem S + Ü · HOCHSCHULE-Zeile · KI-generiert lesbar). **Take-Entscheidung:** Roll 03 — rundliches schlankes Eiform-Körpersprofil und Kuppel-Verhältnis am nächsten am Sheet, Rucksack mittig auf dem Rücken, Rost-Sprenkel wie im Sheet; Alternative Roll 02 (schmalerer Körper); Roll 01 verworfen (Körper zu langgestreckt, Rucksack seitlich gehängt). Datei: `renders/plakat/Krea2_turbo_plakat_prima_schlank_v6_03_.png` → `renders/final/plakat_prima_final_v2.png`; altes final-Plakat unverändert erhalten.
+
+**Offene Punkte:** Antenne in allen v6-Rolls leicht nach links gekippt (Sheet: senkrecht); Schulter-Kappen olivgrün statt creme/Kupferring wie im Sheet. Fix-Roll bei Bedarf möglich.
+
+## 07.12.2026 – Plakat final v3: Roboter 1:1 aus dem Sheet per Referenz-Composite (Inpaint)
+
+**Anlass:** despite the v6 rolls, the robot still doesn't match the sheet's proportions ("on the poster it's fatter"). Finding: the local ComfyUI has **no reference/identity input for Krea 2** — `Krea2ImageNode`/`Krea2StyleReferenceNode` are Comfy-Org cloud API nodes, and the local style-ref branch requires the convrot model (not installed; would only transfer style anyway). Therefore a deterministic route: **use the sheet's pixels as identity**.
+
+**Pipeline (scripts/):**
+1. `charsheet_cutout.py`: cut out the FRONT robot from `renders/final/charactersheet_prima_final_vollstaendig.png` via flood fill from the panel edge (background has vignette, simple thresholding fails), bbox 64,25..473,485.
+2. Base = `renders/final/plakat_prima_final.png` (group-approved scene + typography; the robot there is ~0.34 H → the 460 px cutout is downscaled 0.97× and stays sharp).
+3. `plakat_v8_composite.py`: alpha-feathered paste (tire ground at 0.72 H, centered) + drawn contact-shadow ellipse; tight mask = dilated silhouette ∪ shadow.
+4. `plakat_v8_inpaint.py`: Krea 2 relight via `SetLatentNoiseMask` (denoise 0.45, 8 steps, cfg 1) — only the robot region is resampled, **typography remains pixel-identical**, geometry is anchored via the init latent (=> proportions are inevitably the sheet's).
+5. `plakat_v8_fix.py`: fix pass (denoise 0.5, mask = harness-strap rectangle + antenna tip, caption: chest plain/no harness/signal-red ball) removes the harness straps from the chest and restores the red antenna sphere.
+
+**Take-QA:** v8inpaint at denoise 0.55 with a large mask rejected (model reinterpreted the robot: straps to the front, red ball lost); Roll 02 (white antenna ball, olive shoulder pads) and 03 (no antenna) rejected; best = denoise 0.45 + feathered paste + contact shadow + tight mask (`v8inpaint_01_`), after the fix pass `v8fix_01_`. Seeds: inpaint 1151354554304923 / 5948327245437468 / 2265538677197628, fix 5043629212763685. Front-base rolls v7base/v8base (seeds 988760958880829 / 8089250020758735) remained as documentation only.
+
+**Final:** `renders/plakat/Krea2_turbo_plakat_prima_v8fix_01_.png` → `renders/final/plakat_prima_final_v3.png`; v1/v2 finals remain unchanged. Remaining fine points: antenna slightly tilted (sheet: vertical), side sensor not visible in the front take, the small strap tab on the shoulder reads as a backpack strap leading to the back (consistent).
+
+## 07.12.2026 – Plakat final v4: Sheet-Design 1:1 (denoise 0.28 + Mikro-Fix)
+
+**Annahme geklaert:** „Poster und Sheet mit demselben Seed generieren, damit der Roboter identisch ist" funktioniert nicht — der Seed ist nur das Rauschen fuer eine bestimmte Prompt+Canvas-Kombination; unterschiedliche Prompts/Layouts/Canvasgroessen teilen sich keine Identitaet. Die Identitaetssicherung bleibt der Pixel-Composite (Sheet-Roboter als Init-Latent fuer das Poster).
+
+**Sheet-Delta-Versuch (vorher):** `scripts/charsheet_v3_delta.py` inpaintete die sechs Roboter-Silhouetten des Sheets in Richtung Poster-v3-Look (Seed 241859094089775, denoise 0.5) — Rost-Sprenkeluebernahme klappte, die v3-Details (Riemenstufen, Antennenknick) liessen sich per Text nicht erzwingen; Ergebnis bleibt als Doku in `renders/charsheet/Krea2_turbo_charsheet_v3delta_01_.png`. Bestaetigt: Text-Deltas sind schwach, Pixel-Identitaet stark.
+
+**Poster-Lauf-Serie (gleicher Composite `v8_composite.png` + Maske `v8_mask.png`):**
+- Take 04 (gehaertete Caption, denoise 0.45, Seed 6742745771382229): Riemen weg, aber Dome kleiner, Auge versetzt, Antenne geneigt → verworfen.
+- Take 05 (gehaertete Caption, denoise **0.28**, Seed 7222929536425553): Seiten-Sensor + rote Antennenkugel + plain Brust + schlanke Eiform = Sheet-Design ✓, aber oliver Fleck am linken Unterarm + helle Glow-Flaeche unter dem Roboter.
+- Mikro-Fix (`scripts/plakat_v8_fix2.py`, denoise 0.45, Masken = Unterarm-Rechteck + Schattenband, Seed 6907564540186737): beides sauber → Take final.
+
+**Final:** `renders/plakat/Krea2_turbo_plakat_prima_v8fix2_01_.png` → `renders/final/plakat_prima_final_v4.png`. Damit stehen `charactersheet_prima_final_vollstaendig.png` (Design-Kanon) und das Poster v4 auf demselben Roboter-Design 1:1 (Seiten-Sensor, plain Brustpanel, senkrechte Antenne mit roter Kugel, keine Riemen/Stufen, schlanke Eiform, olivgruener Rucksack). Typografie/Szene pixelidentisch zum alten Final. Rest-Kleinigkeit: Antennenstrebe ~8 Grad nach rechts gekippt. Hinweis: `plakat_prima_final_v2.png` wurde zwischen den Sitzungen von der Platte entfernt; die v6-Rolls liegen weiter in `renders/plakat/`.
+
+## 07.12.2026 – Character Sheet final v4 (nach Plakat v4, alle Details)
+
+**Auftrag:** das letzte perfekte Character Sheet nach Plakat v4 — auf alle Details (Antennen-Platzierung, Arme, Raeder, Schrauben, Bauch, Auge etc.); Prompt bewusst durchdacht.
+
+**Caption:** `prompts/charsheet_v4_caption.txt` — Proportions-Anker zuerst („slim upright egg-shaped body, narrow in width and clearly taller than wide"), dann alle v4-Details: vertikale Rost-Drip-Streifen, plaines Brustpanel mit Eckschrauben + kleiner Klappe ohne Riemen, Coil-Hals, Dome mit Amber-Auge mittig + dunklem Seiten-Sensor + Kronen-Luefter, Antennenstrebe leicht gekippt mit roter Kugel, creme Schulterpolster ueber dunklen Gelenken, Balg-Oberarme/creme Unterarme/Dreifinger-Pincers, knubbele Reifen mit grauen Naben, olivgruener Canvas-Pack mit Lederriemen/Schnallen/Huiftgurt (vorne verdeckt); Layout 3+2-Raster mit Vollstaendigkeits-Anweisung, Labels FRONT/SIDE/BACK/HEAD/PACK/ARM je genau einmal; Panelweise Sicht-Regie fuer SIDE/BACK/HEAD/PACK/ARM.
+
+**Render:** `comfy_workflows/image_krea2_turbo_charsheet_v4.json` (3:2 @ 1,5 MP, batch 2, Seed **6419412374326849**), Skript `scripts/render_charsheet_v4.sh`. Varianten 01/02 in `renders/charsheet/Krea2_turbo_charsheet_v4_0[12]_.png`.
+
+**QA:** Variante 01 genommen — einzelnen Seiten-Sensor (Variante 02 hatte zwei), Rost als Drip-Streifen (02: flaeckige Chips), Pincers im ARM-Panel vorhanden (02: fehlte). Mikro-Delta (`scripts/charsheet_v4_fix.py`, Masken = Kronen FRONT/HEAD + Klaue ARM, denoise 0.5, Seed **6256955992875586**) machte die Klaue lesbar; der Kronen-Luefter bleibt auf Sheet-Skala dezent.
+
+**Final:** `renders/charsheet/Krea2_turbo_charsheet_v4fix_01_.png` → `renders/final/charactersheet_prima_final_v4.png`; aeltere Sheets (`..._final.png` angeschnitten, `..._final_vollstaendig.png` vollständig, altes Design) bleiben als Doku. Rest-Kleinigkeiten: Kronen-Luefter nur angedeutet, Antennenstrebe im FRONT-Panel leicht nach rechts gekippt (wie im Poster v4 gewollt).
+
+## 07.12.2026 – final/ auf die Gruppen-Originals reduziert
+
+**Gruppenentscheid am Ende der Sitzung:** `renders/final/` enthaelt nur noch die beiden Original-Hauptbilder der Gruppe (`charactersheet_prima_final.png`, `plakat_prima_final.png`, beide 23.11.). Alle am 07.12. erzeugten Bilder (vollstaendiges v2-Sheet, Plakat v3/v4-Entwuerfe, v4-Sheet) wurden aus `final/` entfernt und bleiben in den Doku-Ordnern `renders/charsheet/` bzw. `renders/plakat/` (Best-Of-Liste in `renders/README.md`). Der Commit enthaelt ausserdem Workflows (`comfy_workflows/image_krea2_turbo_charsheet_v2/v4/plakat_v6.json`), Render-Skripte (`scripts/`), Captions (`prompts/charsheet_v4_caption.txt`, `plakat_v8_caption*.txt`) und die Doku-Aenderungen.
