@@ -165,3 +165,11 @@ Faustformel: **Gewichte in GB ≈ Parameter in Mrd. × Bit pro Gewicht / 8**
 **Takes (16:42):** `renders/charsheet/Krea2_turbo_charsheet_v1_00001_.png` und `Krea2_turbo_charsheet_v1_00002_.png` — alle 8 Panels vollständig, Labels fehlerfrei (FRONT/SIDE/BACK/3-4/HEAD/ARM/WHEEL/PACK jeweils genau einmal).
 
 **QA gegen das Poster:** 00001 = Take (Hartschalen-Segmentarm mit Dreifinger-Greifer korrekt, Proportionen/Kratzer stimmen); Abweichungen: Rucksack blau-grau statt oliv, Schulterdunkel statt Kupferring,Bodynaht statt geschraubtem Frontpanel. 00002 = Balg-Arm (falsch) und kleinerer Rucksack → verworfen. **Offen:** Take noch nicht final bestätigt; Fix-Roll gegen Rucksackfarbe + Kupferringe + Frontpanel möglich.
+
+## 07.12.2026 – Hauptbilder hervorgehoben, Ordnerstruktur, Song-Prompts
+
+**Struktur `renders/`:** Die beiden aktuellen Hauptbilder liegen jetzt in `renders/final/` (Gruppenauswahl 07.12.): Character Sheet = `charactersheet_prima_v5final_00002_.png` → `renders/final/charactersheet_prima_final.png`; Plakat = `Krea2_turbo_plakat_prima_nebelminimal_v5_01_.png` (Take 01) → `renders/final/plakat_prima_final.png`. Der Rest bleibt unverändert als Doku im Ordner (`plakat/`, `keyframes/`, `charsheet/`, `roboter_konzept.png`); Erklärung in `renders/README.md`. Im README dokumentiert: untere Detailreihe des gewählten v5final-Sheets ist angeschnitten; komplettes 8-Panel-Raster als Alternative in `charsheet/Krea2_turbo_charsheet_v1_00001_.png`.
+
+**Audio + Song-Prompts:** ACE-Step-Render `ace_step1.5_xl_base_00001.mp3` nach `audio/` verschoben. Song-Prompts für den Hauptsong abgelegt: `prompts/ace_song_echo_im_rost_v001.json` (240 s, 9 Sektionen sync zur Shotlist) und `v002.json` (180 s / 3:00 auf Wunsch, auf 7 Sektionen gestrafft: Build + Refrain 2 + Finaler Refrain als ein Climax); beide wortlose ethereale Vocals (Ah/Ooh) laut Exposé, bpm 70, Dm, 4/4.
+
+**Repo-Aufräumen:** 16 getrackte macOS-AppleDouble-Dateien (`._*`) aus dem Index entfernt (Muster stand in `.gitignore`, Dateien liegen weiter auf der Platte); Skill `.opencode/skills/acestep-prompt/` mitversioniert wie `filmplakat-krea2`.
