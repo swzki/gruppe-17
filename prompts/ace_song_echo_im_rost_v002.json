@@ -1,0 +1,43 @@
+{
+  "version": "v002",
+  "datum": "2026-12-07",
+  "titel": "Echo im Rost — Hauptsong (180 s / 3:00)",
+  "aenderung_gegen_v001": "duration 240→180; Struktur von 9 auf 7 Sektionen gestrafft (Build + Refrain 2 + Finaler Refrain zu einem Climax verschmelzen); Caption unveraendert",
+  "task": "text2music",
+  "modell": {
+    "dit": "acestep-v15-xl-turbo",
+    "lm": "acestep-5Hz-lm-1.7B",
+    "thinking": true,
+    "use_cot_caption": false
+  },
+  "prompt": "A melancholic cinematic post-rock track with orchestral elements. Sparse reverbed piano over deep ambient pads, then slow deep drums and tremolo guitars. The first chorus blooms with building percussion, epic strings and echoing synth, carried by a breathy ethereal female vocal like a ghost. The middle collapses to pulsing bass and quiet static. The finale rises into full orchestra, triumphant yet tender, the vocal clear and emotional, ending on a long echoing chord. Mood: melancholy, hope, awakening dawn.",
+  "lyrics": "[Intro - ambient]\n\n[Verse 1]\n\n[Verse 2 - building]\n\n[Chorus - ethereal]\nAh...\nOoh...\nAh... ah...\n(Ooh...)\n\n[Bridge - minimal]\n\n[Climax - epic]\nAh... ah...\nOoh... ooh...\nAh... ah...\n(Oh...)\nAh...\n\n[Outro - fade out]",
+  "bpm": 70,
+  "key_scale": "Dm",
+  "time_signature": "4",
+  "audio_duration": 180,
+  "vocal_language": "",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "seed": -1,
+  "use_random_seed": true,
+  "batch_size": 3,
+  "infer_method": "ode",
+  "songstruktur": [
+    { "abschnitt": "Intro",      "dauer_s": 15, "hinweis": "leises Piano ueber Pad; Staub/Auge-Oeffnung" },
+    { "abschnitt": "Strophe 1",  "dauer_s": 25, "hinweis": "tiefe langsame Drums, Synth-Pads, Gitarren-Klirrer; Strasse, Signal" },
+    { "abschnitt": "Strophe 2",  "dauer_s": 25, "hinweis": "Percussion baut auf; Tunnel, Signal wird schwacher" },
+    { "abschnitt": "Refrain 1",  "dauer_s": 30, "hinweis": "erste Vocals (Ah/Ooh, wortlos); Streicher + Lead-Synth" },
+    { "abschnitt": "Bridge",     "dauer_s": 25, "hinweis": "Minimum: pulsierender Bass, Antennen-Zischen; Regen, Verzweiflung" },
+    { "abschnitt": "Climax",     "dauer_s": 45, "hinweis": "Signal kehrt zurueck -> volles Orchester; Aufbauung + Stadt erwacht in einem" },
+    { "abschnitt": "Outro",      "dauer_s": 15, "hinweis": "lang anhaltender, hallender Akkord; Ausblenden" }
+  ],
+  "hinweise": [
+    "Achtung: shotlist_v001.json hat 240 s Gesamtzeit — wenn der Film auch auf 3:00 geschnitten wird, Shotlist-Mapping neu herleiten (Laengen proportional: Intro 15 / V1 25 / V2 25 / Refr 30 / Bridge 25 / Climax 45 / Outro 15).",
+    "Vocals wortlos (Ah/Ooh-Vokalise) — Exposé: 'weiblich, ethereal, wie ein Geist'. Bei Bedarf German-Lyrics-Variante bauen.",
+    "Sectionslaenge ist eine Zielverteilung; das LM verteilt bei duration=180 selbst. Fuer Vergleichsläufe Seed fixieren, fuer Entdeckung seed=-1.",
+    "Der klangliche Stadt-'Einschalt'-Effekt am Ende ist Sound-Design (DAW/Post), nicht ACE-Step.",
+    "Falls der Film bei 240 s bleibt und nur ein 3-Minuten-Cue gebraucht wird: diese Version nutzen; fuer Verlängerung spaeter repaint/extend (s. reference.md)."
+  ]
+}

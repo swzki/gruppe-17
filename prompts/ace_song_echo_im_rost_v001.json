@@ -1,0 +1,44 @@
+{
+  "version": "v001",
+  "datum": "2026-12-07",
+  "titel": "Echo im Rost — Hauptsong (240 s, Film-Sync)",
+  "task": "text2music",
+  "modell": {
+    "dit": "acestep-v15-xl-turbo",
+    "lm": "acestep-5Hz-lm-1.7B",
+    "thinking": true,
+    "use_cot_caption": false
+  },
+  "prompt": "A melancholic cinematic post-rock track with orchestral elements. Sparse reverbed piano over deep ambient pads, then slow deep drums and tremolo guitars. The first chorus blooms with building percussion, epic strings and echoing synth, carried by a breathy ethereal female vocal like a ghost. The middle collapses to pulsing bass and quiet static. The finale rises into full orchestra, triumphant yet tender, the vocal clear and emotional, ending on a long echoing chord. Mood: melancholy, hope, awakening dawn.",
+  "lyrics": "[Intro - ambient]\n\n[Verse 1]\n\n[Verse 2 - building]\n\n[Chorus - ethereal]\nAh...\nOoh...\nAh... ah...\n(Ooh...)\n\n[Bridge - minimal]\n\n[Build]\n\n[Chorus - strings]\nAh... ah...\nOoh...\nAh... ah...\n(Ooh...)\n\n[Climax - epic]\nAh... ah...\nOoh... ooh...\nAh...\n(Oh...)\n\n[Outro - fade out]",
+  "bpm": 70,
+  "key_scale": "Dm",
+  "time_signature": "4",
+  "audio_duration": 240,
+  "vocal_language": "",
+  "inference_steps": 8,
+  "guidance_scale": 1.0,
+  "shift": 3.0,
+  "seed": -1,
+  "use_random_seed": true,
+  "batch_size": 3,
+  "infer_method": "ode",
+  "songstruktur": [
+    { "abschnitt": "Intro",          "szene": 1, "shots": "s01–s06", "dauer_s": 30, "hinweis": "Auge öffnet sich; leises Piano über Pad" },
+    { "abschnitt": "Strophe 1",      "szene": 2, "shots": "s07–s12", "dauer_s": 35, "hinweis": "tiefe langsame Drums, Synth-Pads, Gitarren-Klirrer" },
+    { "abschnitt": "Strophe 2",      "szene": 3, "shots": "s13–s17", "dauer_s": 30, "hinweis": "Percussion baut auf; Tunnel, Signal schwächer" },
+    { "abschnitt": "Refrain 1",      "szene": 4, "shots": "s18–s22", "dauer_s": 30, "hinweis": "erste Vocals (Ah/Ooh, wortlos); Streicher + Lead-Synth" },
+    { "abschnitt": "Bridge",         "szene": 5, "shots": "s23–s28", "dauer_s": 30, "hinweis": "Minimum: pulsierender Bass, Antennen-Zischen; Regen" },
+    { "abschnitt": "Bridge-Ende",    "szene": 6, "shots": "s29–s32", "dauer_s": 20, "hinweis": "Signal kehrt klar zurück; Build zur Kuppel" },
+    { "abschnitt": "Refrain 2",      "szene": 7, "shots": "s33–s37", "dauer_s": 30, "hinweis": "Vocals klarer, emotionaler (Auflösung: Echo = Erinnerung)" },
+    { "abschnitt": "Finaler Refrain", "szene": 8, "shots": "s38–s42", "dauer_s": 30, "hinweis": "volles Orchester, triumphal-weich; Stadt erwacht" },
+    { "abschnitt": "Outro",          "szene": 8, "shots": "s43",      "dauer_s": 5,  "hinweis": "lang anhaltender, hallender Akkord; Ausblenden" }
+  ],
+  "hinweise": [
+    "Vocals sind wortlos (Ah/Ooh-Vokalise) — Exposé: 'weiblich, ethereal, wie ein Geist'; keine Dialog-/Textebene im Film nötig. Bei Bedarf German-Lyrics-Variante bauen.",
+    "duration=240 ist Pflicht (Shotlist-Summe); bpm=70 + Dm aus dem Exposé. Sectionslängen sind Näherungen — Shotlist in LE 7 an die reale Songstruktur anpassen.",
+    "Der klangliche Stadt-'Einschalt'-Effekt am Ende ist Sound-Design (DAW/Post), nicht ACE-Step.",
+    "Jeder Roll (seed=-1) klingt anders — das ist Feature. Für Parameter-Vergleiche Seed fixieren.",
+    "curl-Beispiel: POST /release_task mit task_type=text2music, Felder prompt/lyrics/bpm/key_scale/time_signature/audio_duration."
+  ]
+}
