@@ -2,20 +2,20 @@
 
 **Projekt:** Musikvideo, 3–5 Minuten, vollständig KI-generiert (lokal: FLUX.1 dev, Wan 2.2, ACE-Step 1.5)
 
-**Exposé-Kandidaten (Gruppenentscheidung ausstehend, Abgabe 08.11.):**
-- `expose/echo-im-rost.md` – Roboter „Prima“ in einer von der Natur zurückeroberten Stadt (diese Sitzung, LE-3-Workflow mit Kritik-Runde)
-- `expose/gravity-of-wild.md` – zwei Gorillas tanzen sich in die Freiheit (Fabian, 02.11.)
+**Exposé-Kandidaten (Abgabe 08.11.):**
+- `final/expose/echo-im-rost.md` – Roboter „Prima“ in einer von der Natur zurückeroberten Stadt (diese Sitzung, LE-3-Workflow mit Kritik-Runde); in Produktion
+- `work/verworfen/gravity-of-wild.md` – zwei Gorillas tanzen sich in die Freiheit (Fabian, 02.11.); nicht in Produktion
 
-## Dokumente
+## Ordnerstruktur
 
-| Datei | Inhalt |
+| Ordner | Inhalt |
 | --- | --- |
-| `expose/` | Exposé-Kandidaten (Entscheidung offen) |
+| `final/` | Fertige Ergebnisse: `final/renders/` (Hauptbilder), `final/expose/` (Exposé, Drehbuch, Storyboard, Präsentation + Assets), `final/themes/` (Präsentations-Theme) |
+| `work/` | Zwischenergebnisse: `work/renders/` (Plakat-/Charsheet-/Keyframe-Durchläufe), `work/audio/` (Song-Entwurf), `work/shotlist/` (vorläufige Shotlist + Schema), `work/Ideen/`, `work/verworfen/` (verworfen) |
 | `prompts/` | Verwendete Prompt-Vorlagen (Template + filled-in + Kritik/Überarbeitung) |
-| `shotlist/` | Shotlist als JSON (gemeinsames Schema) |
+| `comfy_workflows/`, `workflows/`, `scripts/` | Produktions-Werkzeuge (ComfyUI-Workflows, Render-Skripte) |
 | `log.md` | Alle Generierungen: Modell, Version, Seed, Parameter, Laufzeit, Entscheidungen |
 | `assets.md` | Quellen, Lizenzen, Rechte-Status |
-| `audio/`, `renders/`, `workflows/`, `scripts/` | Produktion |
 
 ## Pipeline (geplant)
 

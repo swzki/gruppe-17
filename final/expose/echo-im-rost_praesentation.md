@@ -493,9 +493,9 @@ Exposé → Drehbuch → Storyboard
 
 | Datei | Inhalt |
 | --- | --- |
-| `expose/echo-im-rost.md` | Endgültiges Exposé (inkl. manueller Korrektur) |
-| `expose/drehbuch_echo_im_rost.txt` · `storyboard_echo_im_rost.txt` | Drehbuch (8 Szenen) · Storyboard (43 Shots) |
-| `shotlist/shotlist_v001.json` | Shotlist (vorläufig), Schema: `shotlist/schema.json` |
+| `final/expose/echo-im-rost.md` | Endgültiges Exposé (inkl. manueller Korrektur) |
+| `final/expose/drehbuch_echo_im_rost.txt` · `storyboard_echo_im_rost.txt` | Drehbuch (8 Szenen) · Storyboard (43 Shots) |
+| `work/shotlist/shotlist_v001.json` | Shotlist (vorläufig), Schema: `work/shotlist/schema.json` |
 | `prompts/expose_robostadt.txt` | Prompt-Vorlage (Rolle, Kontext, Aufgabe, Format, Einschränkungen) |
 | `prompts/expose_kritik.txt` | Kritiker-Prompt |
 | `prompts/expose_ueberarbeitung.txt` | Überarbeitungs-Prompt |

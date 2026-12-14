@@ -1,13 +1,14 @@
-# renders/ — Struktur
+# work/renders/ — Struktur
 
-## final/ — Original-Hauptbilder der Gruppe (nur diese zwei Dateien)
+Zwischenergebnisse und Durchläufe der Bildproduktion. Die beiden finalen
+Hauptbilder der Gruppe liegen unter `final/renders/`:
 
-| Datei | Inhalt | Quelle (Doku-Ordner) |
+| Datei | Inhalt | Quelle (Doku-Ordner hier) |
 |---|---|---|
 | `charactersheet_prima_final.png` | Character Sheet Prima, Gruppenauswahl (untere Detailreihe im Bild angeschnitten) | `keyframes/charactersheet_prima_v5final_00002_.png` (Roll 02 der v5final-Serie, 23.11.) |
 | `plakat_prima_final.png` | Finales Plakat-Motiv, Realismus-Layer v5, Take 01 | `plakat/Krea2_turbo_plakat_prima_nebelminimal_v5_01_.png` (23.11.) |
 
-Alle neuen Bilder vom 07.12.2026 (vollständige und v4-Sheets, Plakat v3/v4-Entwürfe) liegen **nicht** in `final/`, sondern in den Doku-Ordnern `charsheet/` bzw. `plakat/` (siehe unten + `log.md`).
+Alle neuen Bilder vom 07.12.2026 (vollständige und v4-Sheets, Plakat v3/v4-Entwürfe) liegen **nicht** in `final/renders/`, sondern in den Doku-Ordnern `charsheet/` bzw. `plakat/` (siehe unten + `log.md`).
 
 ## Doku — Durchläufe, bleiben unverändert im Ordner
 
@@ -20,4 +21,5 @@ Alle neuen Bilder vom 07.12.2026 (vollständige und v4-Sheets, Plakat v3/v4-Entw
 
 - Workflows: `comfy_workflows/` (API-Formate), offizieller Export: `workflows/`
 - Prompt-JSONs (Plakat, Song, Sheet-Captions): `prompts/`
-- Audio (Song-Renders): `audio/`
+- Audio (Song-Renders): `work/audio/`
+- Finale Hauptbilder: `final/renders/`

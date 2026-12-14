@@ -142,7 +142,7 @@ Arbeitsworkflow: `comfy_workflows/image_krea2_turbo_t2i.json` (API-Format) per H
 | `30:3` | `inputs.seed` | neue Zufallszahl pro Versuch |
 | `29` | `inputs.filename_prefix` | `krea2/plakat_prima_<konzept>` |
 
-Ablauf: `POST /prompt` (`{"prompt": wf, "client_id": uuid}`) → `/history/<prompt_id>` bis `outputs["29"].images[0]` (≈2–3 min) → Ergebnis nach `renders/plakat/` kopieren (Name `Krea2_turbo_plakat_prima_<konzept>_<nr>_.png`) → `log.md`-Eintrag (Seed, MP, Konzept, Take-Entscheidung). Negativ-Branch ist `ConditioningZeroOut` (cfg=1) — kein Feld dafür patchen; LoRA-Switch `30:23` bleibt `false`.
+Ablauf: `POST /prompt` (`{"prompt": wf, "client_id": uuid}`) → `/history/<prompt_id>` bis `outputs["29"].images[0]` (≈2–3 min) → Ergebnis nach `work/renders/plakat/` kopieren (Name `Krea2_turbo_plakat_prima_<konzept>_<nr>_.png`) → `log.md`-Eintrag (Seed, MP, Konzept, Take-Entscheidung). Negativ-Branch ist `ConditioningZeroOut` (cfg=1) — kein Feld dafür patchen; LoRA-Switch `30:23` bleibt `false`.
 
 Auf Windows/RTX-Maschinen mit installiertem `comfyui-skill`-CLI: dieser §8 entfällt, regulär `comfyui-manager` mit `local/krea2-turbo-txt2img` (Turbo-Upscale-Kette inklusive RTX VSR).
 
