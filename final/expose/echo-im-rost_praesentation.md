@@ -499,7 +499,7 @@ Exposé → Drehbuch → Storyboard
 | `prompts/expose_robostadt.txt` | Prompt-Vorlage (Rolle, Kontext, Aufgabe, Format, Einschränkungen) |
 | `prompts/expose_kritik.txt` | Kritiker-Prompt |
 | `prompts/expose_ueberarbeitung.txt` | Überarbeitungs-Prompt |
-| `prompts/kritik_ergebnis.md` | Kritiker-Output (3 Schwächen) |
+| `work/kritik_ergebnis.md` | Kritiker-Output (3 Schwächen) |
 | `log.md` | Alle Generierungen: Modell, Parameter, Laufzeit, Entscheidungen |
 
 **Modell:** Qwen3.8-27B (Ollama, Q4_K_M), `think=false`, Kontext 262k<br>

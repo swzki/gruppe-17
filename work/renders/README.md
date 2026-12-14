@@ -20,6 +20,6 @@ Alle neuen Bilder vom 07.12.2026 (vollständige und v4-Sheets, Plakat v3/v4-Entw
 ## Verwandte Ordner
 
 - Workflows: `comfy_workflows/` (API-Formate), offizieller Export: `workflows/`
-- Prompt-JSONs (Plakat, Song, Sheet-Captions): `prompts/`
+- Prompt-Entwürfe zu den Durchläufen (Ideogram-Plakat, Song, Krea2-Draft, Sheet-Caption): `work/prompts/`
 - Audio (Song-Renders): `work/audio/`
 - Finale Hauptbilder: `final/renders/`

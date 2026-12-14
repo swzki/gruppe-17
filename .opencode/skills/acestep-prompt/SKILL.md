@@ -160,7 +160,7 @@ Lyrics: `[Intro - music box]` `[Build - drone]` `[Climax - lead guitar]` `[Outro
 
 ## 10. Sonderfall Filmmusik („Echo im Rost“)
 
-Cue-Prompts für den Film immer so bauen: **exakte duration** (Schnitt!), bpm fest setzen, keyscale auf vorhandene Cues abstimmen (z.B. Dm-Familie), fast immer instrumental, Caption beschreibt Funktion: Bett unter Dialog ⇒ `sparse, unobtrusive, no lead melody in the first half`. Wenn der Nutzer Referenzaudio hat: kein text2music, sondern **cover** (`audio_cover_strength` 0.3–0.8) oder **reference_audio** — kurz nachfragen. Fürs Lagern fertiger Prompts: `prompts/` im Projekt wie bei plakat_v009.json.
+Cue-Prompts für den Film immer so bauen: **exakte duration** (Schnitt!), bpm fest setzen, keyscale auf vorhandene Cues abstimmen (z.B. Dm-Familie), fast immer instrumental, Caption beschreibt Funktion: Bett unter Dialog ⇒ `sparse, unobtrusive, no lead melody in the first half`. Wenn der Nutzer Referenzaudio hat: kein text2music, sondern **cover** (`audio_cover_strength` 0.3–0.8) oder **reference_audio** — kurz nachfragen. Fürs Lagern fertiger Prompts: `prompts/` im Projekt.
 
 ## Quellen & Vertiefung
 

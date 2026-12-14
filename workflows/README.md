@@ -8,7 +8,7 @@ Modelle/Parameter:
 - VAE: `flux2-vae.safetensors`, Sampler: euler, 2:3 Hochformat ≈ 1 MP (848×1264)
 
 Nutzung:
-- Plakat: komplettes JSON aus `prompts/plakat_v00N.json` 1:1 in den positiven
+- Plakat: komplettes JSON aus `work/prompts/ideogram/plakat_v00N.json` 1:1 in den positiven
   CLIP-Text-Encode einfügen (bbox-Werte 0–1000 relativ zum Bild).
 - Der Node „Ideogram4 Caption Prompt Template“ ist nur Doku/Vorschau (führt
   ausschließlich nach „Preview as Text“). Cloud-Magic-Prompt ist laut Skript

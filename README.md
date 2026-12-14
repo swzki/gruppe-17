@@ -11,8 +11,8 @@
 | Ordner | Inhalt |
 | --- | --- |
 | `final/` | Fertige Ergebnisse: `final/renders/` (Hauptbilder), `final/expose/` (Exposé, Drehbuch, Storyboard, Präsentation + Assets), `final/themes/` (Präsentations-Theme) |
-| `work/` | Zwischenergebnisse: `work/renders/` (Plakat-/Charsheet-/Keyframe-Durchläufe), `work/audio/` (Song-Entwurf), `work/shotlist/` (vorläufige Shotlist + Schema), `work/Ideen/`, `work/verworfen/` (verworfen) |
-| `prompts/` | Verwendete Prompt-Vorlagen (Template + filled-in + Kritik/Überarbeitung) |
+| `work/` | Zwischenergebnisse: `work/renders/` (Plakat-/Charsheet-/Keyframe-Durchläufe), `work/audio/` (Song-Entwurf), `work/shotlist/` (vorläufige Shotlist + Schema), `work/prompts/` (frühere Prompt-Entwürfe), `work/Ideen/`, `work/verworfen/` (verworfen); `work/kritik_ergebnis.md` = Kritiker-Output der Exposé-Runde |
+| `prompts/` | Exposé-Prompt-Workflow: Template (`expose.txt`), Entwurf, Kritik, Überarbeitung |
 | `comfy_workflows/`, `workflows/`, `scripts/` | Produktions-Werkzeuge (ComfyUI-Workflows, Render-Skripte) |
 | `log.md` | Alle Generierungen: Modell, Version, Seed, Parameter, Laufzeit, Entscheidungen |
 | `assets.md` | Quellen, Lizenzen, Rechte-Status |
