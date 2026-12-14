@@ -13,7 +13,7 @@ Nutzung:
 - Der Node „Ideogram4 Caption Prompt Template“ ist nur Doku/Vorschau (führt
   ausschließlich nach „Preview as Text“). Cloud-Magic-Prompt ist laut Skript
   S. 10 nicht erlaubt; Prompt-Erzeugung läuft lokal über
-  `scripts/le06_plakat.py` (oMLX).
+  `work/scripts/le06_plakat.py` (oMLX).
 
 Dateien:
 - `ideogram4_t2i_api.json` – API-Format (exportiert aus der lokalen

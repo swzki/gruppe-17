@@ -1,7 +1,7 @@
 """Rendert alle Bilder aus der Shotlist über die ComfyUI-API.
 
 Aufruf:  python3 scripts/render_shotlist.py [--shots s01,s03] [--force]
-Output:  renders/<shot_id>.png
+Output:  work/renders/shots/<shot_id>.png
 
 Vorbereitung (einmalig):
 1. In ComfyUI einen normalen Workflow aufbauen:
@@ -14,7 +14,7 @@ Vorbereitung (einmalig):
 
 Das Skript setzt pro Shot außerdem den Seed aller KSampler identisch
 (--seed + Shot-Index), damit die Bilder reproduzierbar werden.
-Bestehende renders/<id>.png werden übersprungen (außer --force).
+Bestehende work/renders/shots/<id>.png werden übersprungen (außer --force).
 """
 
 import argparse
@@ -28,9 +28,9 @@ from pathlib import Path
 from typing import Any
 
 BASE = Path(__file__).resolve().parent.parent
-SHOTLIST_PATH = BASE / "shotlist" / "shotlist_v001.json"
+SHOTLIST_PATH = BASE / "work" / "shotlist" / "shotlist_v001.json"
 WORKFLOW_PATH = BASE / "workflows" / "echo_api.json"
-OUT_DIR = BASE / "renders"
+OUT_DIR = BASE / "work" / "renders" / "shots"
 
 PLACEHOLDER = "__PROMPT__"
 
@@ -89,7 +89,7 @@ def render_shot(comfy: str, workflow: dict, prompt: str, seed: int) -> list[dict
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Shotlist -> ComfyUI -> renders/<id>.png")
+    ap = argparse.ArgumentParser(description="Shotlist -> ComfyUI -> work/renders/shots/<id>.png")
     ap.add_argument("--shots", help="Komma-getrennte Shot-IDs (Default: alle)")
     ap.add_argument("--comfy", default="http://127.0.0.1:8188", help="Basis-URL von ComfyUI")
     ap.add_argument("--seed", type=int, default=42, help="Basis-Seed (pro Shot: seed + Index)")

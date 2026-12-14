@@ -1,20 +1,20 @@
 """Erzeugt und validiert die Shotlist „Echo im Rost" (LE 3, Übung 3.4).
 
 Aufruf:  python3 scripts/generate_shotlist.py
-Output:  shotlist/shotlist_v001.json
+Output:  work/shotlist/shotlist_v001.json
 
 Regeln (Folie 20):
 - Summe von dauer_s zwischen 180 und 300 Sekunden
 - Figurenmerkmale in jedem prompt_bild identisch formuliert
-- Validation gegen shotlist/schema.json (jsonschema)
+- Validation gegen work/shotlist/schema.json (jsonschema)
 """
 
 import json
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
-SCHEMA_PATH = BASE / "shotlist" / "schema.json"
-OUT_PATH = BASE / "shotlist" / "shotlist_v001.json"
+SCHEMA_PATH = BASE / "work" / "shotlist" / "schema.json"
+OUT_PATH = BASE / "work" / "shotlist" / "shotlist_v001.json"
 
 # Feste Figuren-Merkmale: diese exakten Strings stehen wortgleich in JEDEM
 # prompt_bild, in dem die Figur vorkommt (Konsistenz-Check prüft das).
